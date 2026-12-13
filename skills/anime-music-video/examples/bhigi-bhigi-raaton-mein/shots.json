@@ -1,0 +1,13 @@
+{
+ "style": "masterpiece, high score, great score, absurdres, anime screencap, brown eyes, soft glowing light, detailed background, monsoon night, rain, india, ",
+ "negative": "lowres, blurry, jpeg artifacts, bad anatomy, bad hands, extra fingers, deformed face, glowing eyes, green eyes, blue eyes, suit, jacket, western comic, thick outlines, child, chibi, extra people, crowd, midriff, text, watermark, signature, 3d, realistic, nsfw, daytime",
+ "shots": {
+  "s1-intro": "no humans, scenery, old city street in pouring rain, balconied buildings, lit windows, wet road, glowing street lamps, reflections in puddles, wide shot",
+  "s2-chorus1": "1boy, solo, adult man, white kurta, wavy black hair, holding black umbrella, standing on wet street, looking up at lit window, from below, medium shot",
+  "s3-window": "1girl, solo, adult woman, long black braid, mustard yellow saree, standing at open wooden window, hand on own chest, rain outside, warm lamp light, indoors, medium shot",
+  "s4-chorus2": "1boy, 1girl, couple, man wearing white kurta, woman in mustard yellow saree, long black braid, sharing black umbrella, walking on wet lamplit street, smiling, medium shot",
+  "s5-verse2": "1girl, solo, adult woman, long black braid, mustard yellow saree, leaning on iron balcony railing, watching rain, wistful, fireflies, potted plants, medium shot",
+  "s6-chorus3": "1boy, solo, adult man, wavy black hair, white kurta, outstretched arms, looking up, joyful, heavy rain, empty lamplit street, full body",
+  "s7-outro1": "1boy, 1girl, couple, man wearing white kurta, woman in mustard yellow saree, together on rooftop, full moon, clouds, light rain, city rooftops, wide shot"
+ }
+}

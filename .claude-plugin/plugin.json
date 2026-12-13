@@ -1,0 +1,11 @@
+{
+  "name": "anime-video",
+  "displayName": "Anime Music Video",
+  "description": "Turn a song into an anime-style lyric music video on your own computer: offline lyric sync, local Animagine XL keyframes, Real-ESRGAN upscaling, code-driven rain, camera moves and karaoke, rendered to 1080p and a 9:16 Reel.",
+  "version": "1.0.0",
+  "author": { "name": "ashishbagh" },
+  "homepage": "https://github.com/ashishbagh/anime-video-claude-skill",
+  "repository": "https://github.com/ashishbagh/anime-video-claude-skill",
+  "license": "MIT",
+  "keywords": ["anime", "music-video", "lyric-video", "animagine", "hyperframes", "instagram-reel"]
+}

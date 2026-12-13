@@ -1,0 +1,12 @@
+{
+  "name": "anime-video-skills",
+  "owner": { "name": "ashishbagh" },
+  "description": "Anime music video skills for Claude Code",
+  "plugins": [
+    {
+      "name": "anime-video",
+      "source": "./",
+      "description": "Turn a song into an anime-style lyric music video, made locally with free open-source models."
+    }
+  ]
+}
