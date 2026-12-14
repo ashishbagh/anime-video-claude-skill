@@ -16,7 +16,8 @@ in every command: the variable is not exported to the shell.
 
 **Reference project:** `${CLAUDE_SKILL_DIR}/examples/bhigi-bhigi-raaton-mein/` has the real `shots.json`
 (prompts), `painted.json` (shots, camera moves, rain), and contact sheets from the video this skill was
-built on. Read them before you write your own.
+built on: a rainy song, so it uses rain everywhere. Use it for structure, not for the look. More prompt
+patterns for users are in the repo's PROMPTS.md.
 
 ## Hard rules
 
@@ -84,6 +85,11 @@ Prints each line's start/end with flags (`LONG`, `SHORT`, `GAP`) and writes `<sl
 
 ## 4. Shot list (the creative part)
 
+Works for any song: read its mood and language and design for that, not for the example. Pick the
+**atmosphere per scene** from the mood (step 7): rain/mist for rainy or sad songs, petals/hearts for sunny
+love songs, stars/fireflies for night, snow for winter, notes for party songs, or nothing. Nothing is on by
+default. Lyrics in any script work (Latin, Devanagari and other Indic scripts, CJK, Arabic/Urdu).
+
 Read the lyrics for meaning and write a short plan for the user: the world, one shared cast, and what
 each section *shows*. Visualise the words ("aao na" → she reaches toward him). Choruses progress
 (alone → together → resolved). Then write `<project>/shots.json`:
@@ -137,7 +143,8 @@ stay crisp. Grade gently: anime models lean teal.
 ## 7. Scenes
 
 Write `<project>/painted.json` (format in `tools/paint/painted_scenes.py`; example in `examples/`):
-per scene, a list of shots `{key, at, cam, glows}` plus `rain`, `flash` and `title`. A shot can start at
+per scene, a list of shots `{key, at, cam, glows}` plus the atmosphere (`rain`, `mist`, `flash`,
+`fx: {petals, hearts, snow, fireflies, stars, notes}`, all optional) and `title`. A shot can start at
 a lyric line (`"at": "L6"`), so cuts land on the words. Camera moves are slow (scale 1.02–1.15, a few %
 of pan). Then:
 

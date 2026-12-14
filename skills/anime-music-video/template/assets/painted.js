@@ -1,9 +1,11 @@
 /* Painted-keyframe scenes (markup written by painted_scenes.py).
    Each .pt-cam is one shot: a painted keyframe, optionally covered by its animated clip (<video class="clip">),
-   with a slow camera move and a 1.2 s cross-fade into the next shot. On top: two layers of code-drawn rain,
-   street splashes, flickering lamp glows, drifting mist and lightning.
+   with a slow camera move and a 1.2 s cross-fade into the next shot. On top, all optional and per scene:
+   code-drawn rain (two layers + splashes), drifting mist, flickering lamp glows, lightning, and any other
+   SG.fx atmosphere layer (petals, snow, fireflies, stars, hearts, notes). Nothing is on unless asked for.
 
-   const draw = PT.scene("s2", sc, tl, { rain: 1 | (t) => 0..1, flash: [songSec...], splashY: px });
+   const draw = PT.scene("s2", sc, tl, { rain: 0..1 | (t) => 0..1, mist: 0..1, flash: [songSec...], splashY: px,
+                                         fx: { petals: {n: 40}, fireflies: {n: 24}, snow: {n: 200}, ... } });
    SG.drive(tl, sc, (t) => draw(t)); */
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -29,11 +31,13 @@
       });
     });
 
-    const rainAmt = o.rain == null ? () => 1 : (typeof o.rain === "function" ? o.rain : () => o.rain);
+    const rainAmt = o.rain == null ? () => 0 : (typeof o.rain === "function" ? o.rain : () => o.rain);
     const back = SG.fx($(p + "-rainB"), { rain: { n: 600, amount: rainAmt, angle: 0.12 } });
     const fl = { rain: { n: 140, amount: rainAmt, angle: 0.16 },
       splash: { y: o.splashY == null ? 1010 : o.splashY, n: 60, depth: 70, amount: rainAmt } };
     if (o.flash) fl.flash = o.flash;
+    Object.assign(fl, o.fx || {});
+    $(p + "-mist").style.opacity = o.mist == null ? 0 : o.mist;
     const front = SG.fx($(p + "-rainF"), fl);
     tl.fromTo("#" + p + "-mist", { xPercent: -8 }, { xPercent: 8, duration: sc.T, ease: "none" }, 0);
 

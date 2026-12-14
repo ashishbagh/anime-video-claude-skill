@@ -50,13 +50,23 @@ def tokens(text):
 
 
 def syllables(text):
-    """Rough sung-length weight of a line: vowel groups (Latin) or akshara count (Devanagari)."""
+    """Rough sung-length weight of a line, for any script.
+    Latin: vowel groups. Devanagari and other Indic scripts (Bengali, Gurmukhi, Gujarati, Tamil, Telugu,
+    Kannada, Malayalam...): consonants + independent vowels (letters, not matras or viramas).
+    CJK / kana / Hangul: one per character. Arabic/Urdu and others: letters / 2."""
     n = 0
     for w in tokens(text):
-        if re.search(r"[ऀ-ॿ]", w):
-            n += max(1, len(re.findall(r"[अ-हक़-ॡ]", w)))
+        letters = [c for c in w if unicodedata.category(c) == "Lo"]
+        if not letters:
+            n += max(1, len(re.findall(r"[aeiouy]+", w.lower())))
+            continue
+        first = unicodedata.name(letters[0], "")
+        if any(k in first for k in ("CJK", "HIRAGANA", "KATAKANA", "HANGUL")):
+            n += len(letters)
+        elif any(k in first for k in ("ARABIC", "HEBREW", "SYRIAC")):
+            n += max(1, round(len(letters) / 2))
         else:
-            n += max(1, len(re.findall(r"[aeiouy]+", w)))
+            n += max(1, len(letters))
     return max(n, 1)
 
 

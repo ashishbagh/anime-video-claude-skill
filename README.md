@@ -1,14 +1,17 @@
 # Anime Music Video: a Claude Code skill
 
-Turn any song into an **anime-style lyric music video**, made entirely on your own computer with free,
-open-source models. You give Claude Code the song file and paste the lyrics; it does the rest:
+Turn **any song** into an **anime-style lyric music video**, made entirely on your own computer with free,
+open-source models. Any mood (rainy romance, sunny love song, sad, festive, party, devotional) and any
+language (English, Hindi, Bengali, Tamil, Telugu, Punjabi, Korean, Japanese, Urdu...). You give Claude Code
+the song file and paste the lyrics; it does the rest:
 
 1. **Splits and syncs** every lyric line and word to the recording, offline.
 2. **Writes a shot list** that acts out what the words mean, with one consistent cast.
 3. **Paints anime keyframes** locally with [Animagine XL 4.0](https://huggingface.co/cagliostrolab/animagine-xl-4.0).
 4. **Upscales** them with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (anime models).
 5. **Brings them to life in code** with [HyperFrames](https://www.npmjs.com/package/hyperframes) + GSAP:
-   slow camera moves, rain, mist, lamp glow, lightning, karaoke lyrics, a title card with credits.
+   slow camera moves, karaoke lyrics, a title card with credits, and an atmosphere picked per scene from
+   the song's mood: rain, mist, lightning, petals, hearts, snow, fireflies, stars, music notes, lamp glow.
 6. **Renders** a 1080p MP4 of the full song and a 9:16 Instagram Reel with FFmpeg.
 
 No paid image, video or voice APIs. The only cost is your computer's time.
@@ -62,6 +65,9 @@ sh ~/.claude/skills/anime-music-video/tools/paint/get_weights.sh
 simply ask it to run the setup.)
 
 ## Use
+
+**New here? Start with [PROMPTS.md](PROMPTS.md)**: copy-paste prompts for every stage, mood recipes,
+image-prompt tips and fixes.
 
 Open Claude Code in an empty folder and run:
 

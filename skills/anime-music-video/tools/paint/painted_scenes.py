@@ -1,8 +1,9 @@
 """Writes compositions/<scene>.html for painted-keyframe scenes, from the project's painted.json.
 
 Each scene is a list of shots. A shot is a painted keyframe (assets/paint/<name>.jpg) with a slow camera move;
-shots cross-fade (1.2 s) at a song time or at a lyric line. On top, code-drawn rain (two layers), drifting mist,
-optional lamp glows and lightning flashes (assets/painted.js), the title card and the karaoke lyrics.
+shots cross-fade (1.2 s) at a song time or at a lyric line. On top, per scene and all optional: rain, mist,
+lamp glows, lightning, or any other atmosphere (petals, snow, fireflies, stars, hearts, music notes), then the
+title card and the karaoke lyrics. Pick the atmosphere from the song's mood; none is on by default.
 If assets/clips/<name>.mp4 exists, it plays over the still (for shots animated with a video model).
 
 Run after build.py has written timing_landscape.json (the scene cuts), then run build.py again.
@@ -12,10 +13,10 @@ Run after build.py has written timing_landscape.json (the scene cuts), then run 
 painted.json:
 {
   "scenes": {
-    "s1-intro": {"title": true, "rain": 0.6, "flash": [15.2],
+    "s1-intro": {"title": true, "rain": 0.6, "mist": 1, "flash": [15.2],
                  "shots": [{"key": "s1-intro_5", "at": 0, "cam": [[1.12, 0, -2], [1.03, 0, 0]]},
                            {"key": "s1-intro_17", "at": 15.3, "cam": [[1.03, -2, 0], [1.1, 2, 1]]}]},
-    "s2-chorus1": {"shots": [{"key": "s2-chorus1_17", "at": 0, "cam": [[1.1, 2, 2], [1.02, 0, 0]]},
+    "s2-chorus1": {"fx": {"petals": {"n": 30}, "fireflies": {"n": 20}}, "shots": [{"key": "s2-chorus1_17", "at": 0, "cam": [[1.1, 2, 2], [1.02, 0, 0]]},
                              {"key": "s2-chorus1_17", "at": "L2", "cam": [[1.03, -3, 0], [1.12, -4, -2]],
                               "glows": [{"x": 30, "y": 40, "r": 160}]}]}
   }
@@ -26,6 +27,9 @@ painted.json:
   glows  optional lamp glows, x/y in % of the frame, r in px
   rain   0..1, or a JS expression of t, e.g. "(t) => 0.25 + 0.75 * SG.prog(t, sc.S0 + 2, 6)"
   flash  song seconds of lightning flashes
+  mist   0..1 drifting low mist
+  fx     any other SG.fx layers, each {n, color, alpha, seed}: petals, snow, fireflies, stars, hearts, notes
+         (sunny love song: petals + hearts; night: stars + fireflies; winter: snow; party: notes)
 """
 import html, json, os, sys
 
@@ -76,6 +80,10 @@ for sid, s in spec["scenes"].items():
     opts = []
     if "rain" in s:
         opts.append(f"rain: {s['rain']}")
+    if "mist" in s:
+        opts.append(f"mist: {s['mist']}")
+    if s.get("fx"):
+        opts.append(f"fx: {json.dumps(s['fx'])}")
     if s.get("flash"):
         opts.append(f"flash: {json.dumps(s['flash'])}")
     cam_html = "\n".join(cams)
